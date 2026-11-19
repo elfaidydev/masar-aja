@@ -18,11 +18,14 @@ export const viewport = { width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
+        {[1, 2, 4].map((i) => (
+          <link key={i} rel="preload" as="font" type="font/woff2" href={`/assets/alexandria-${i}.woff2`} crossOrigin="anonymous" />
+        ))}
         <link rel="stylesheet" href="/assets/alexandria.css" />
       </head>
-      <body className="is-loading">
+      <body className="is-loading" suppressHydrationWarning>
         <Shell>{children}</Shell>
       </body>
     </html>
