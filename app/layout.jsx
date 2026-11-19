@@ -1,0 +1,30 @@
+import '@fontsource/cairo/arabic-200.css';
+import '@fontsource/cairo/arabic-900.css';
+import './globals.css';
+import Shell from '../components/Shell';
+
+const siteIcon = '/assets/logo/Masar-Aja-Logo-For-Light-Background.png';
+
+export const metadata = {
+  title: 'مسار أجا — وكالة تسويق متكاملة',
+  description: 'مسار أجا وكالة تسويق متكاملة ترسم لعلامتك مسارا واضحا نحو النمو.',
+  icons: {
+    icon: [{ url: siteIcon, type: 'image/png' }],
+    apple: siteIcon,
+  },
+};
+
+export const viewport = { width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <head>
+        <link rel="stylesheet" href="/assets/alexandria.css" />
+      </head>
+      <body className="is-loading">
+        <Shell>{children}</Shell>
+      </body>
+    </html>
+  );
+}
