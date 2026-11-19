@@ -38,7 +38,7 @@ svg { display: block; }
 }
 /* split text */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0 0.18em; margin: -0.08em 0 -0.18em; }
-.wi { display: inline-block; will-change: transform; }
+.wi { display: inline-block; }
 /* ---------- cursor ---------- */
 .cursor { position: fixed; inset: 0; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
 .cursor__dot { display: none; }
@@ -135,13 +135,13 @@ svg { display: block; }
 .hero__eyebrow { margin-bottom: 22px; opacity: 0; }
 .hero__title { font-size: clamp(40px, 6.4vw, 112px); font-weight: 700; line-height: 1.22; }
 .hero__title .line { display: block; overflow: hidden; padding: .06em 0 .14em; margin: -.06em 0 -.14em; }
-.hero__title .line__in { display: inline-block; will-change: transform; }
+.hero__title .line__in { display: inline-block; }
 .hero__title u { text-decoration: none; position: relative; color: var(--c-primary); }
 .hero__title u::after { content: ''; position: absolute; right: 0; left: 0; bottom: .08em; height: .07em; background: var(--c-primary); transform: scaleX(var(--u, 0)); transform-origin: right; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes bob { 50% { transform: translateY(6px); } }
 .hero__shapes { position: absolute; inset: 0; pointer-events: none; z-index: 1; direction: ltr; }
-.shape { position: absolute; border-radius: 50%; will-change: transform; }
+.shape { position: absolute; border-radius: 50%; }
 /* ---------- winding trail (sections 2 → 4) ---------- */
 .trail { position: relative; overflow-x: clip; }
 .trail > section { position: relative; z-index: 1; }
@@ -1800,3 +1800,13 @@ button, button:hover, [class*="btn"], [class*="btn"]:hover, .fcta__btn, .hbtn, .
 .uf__t { font-size: 1.25em; }
 .uf__d { font-size: .96em; line-height: 1.55; }
 }
+
+/* ================= performance (touch devices) ================= */
+/* المؤشر المخصص بـ mix-blend-mode يجبر المتصفح على إعادة تركيب الصفحة كل إطار، ولا فائدة منه باللمس */
+@media (hover: none), (pointer: coarse) {
+  .cursor { display: none; }
+  .header.is-solid { background: rgba(255, 255, 255, .96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .rt__c { filter: none; }
+  .ab-viz__line, .ab-viz__dot, .pj__line, .pj__pin, .uf__brand-logo { filter: none; }
+}
+.showreel__stage { contain: layout style; }

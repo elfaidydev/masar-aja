@@ -3,13 +3,13 @@ import '@fontsource/cairo/arabic-900.css';
 import './globals.css';
 import Shell from '../components/Shell';
 
-const siteIcon = '/assets/logo/Masar-Aja-Logo-For-Light-Background.png';
+const siteIcon = '/assets/logo/Masar-Aja-Logo-For-Light-Background.webp';
 
 export const metadata = {
   title: 'مسار أجا — وكالة تسويق متكاملة',
   description: 'مسار أجا وكالة تسويق متكاملة ترسم لعلامتك مسارا واضحا نحو النمو.',
   icons: {
-    icon: [{ url: siteIcon, type: 'image/png' }],
+    icon: [{ url: siteIcon, type: 'image/webp' }],
     apple: siteIcon,
   },
 };
