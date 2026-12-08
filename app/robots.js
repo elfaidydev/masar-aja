@@ -1,4 +1,9 @@
+import { SITE_URL } from '../lib/seo.js';
+
 export default function robots() {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://masaraja.com';
-  return { rules: [{ userAgent: '*', allow: '/', disallow: '/api/' }], sitemap: `${base}/sitemap.xml` };
+  return {
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/'] }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  };
 }

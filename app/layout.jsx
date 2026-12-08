@@ -2,31 +2,53 @@ import '@fontsource/cairo/arabic-200.css';
 import '@fontsource/cairo/arabic-900.css';
 import './globals.css';
 import Shell from '../components/Shell';
+import JsonLd from '../components/JsonLd';
+import { SITE, SITE_URL, PAGES, abs, siteSchema } from '../lib/seo.js';
 
-const siteIcon = '/assets/logo/Masar-Aja-Logo-For-Light-Background.webp';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://masaraja.com';
+const home = PAGES['/'];
 
 export const metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'مسار أجا — وكالة تسويق متكاملة',
-  description: 'مسار أجا وكالة تسويق متكاملة ترسم لعلامتك مسارا واضحا نحو النمو.',
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE.name,
+  title: { default: home.title.absolute, template: `%s | ${SITE.name}` },
+  description: home.description,
+  keywords: home.keywords,
+  authors: [{ name: SITE.name, url: SITE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: 'marketing',
+  referrer: 'origin-when-cross-origin',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
   openGraph: {
     type: 'website',
     locale: 'ar_SA',
-    siteName: 'مسار أجا',
-    title: 'مسار أجا — وكالة تسويق متكاملة',
-    description: 'مسار أجا وكالة تسويق متكاملة ترسم لعلامتك مسارا واضحا نحو النمو.',
-    images: [{ url: '/assets/works/reel-01/cover.webp' }],
+    siteName: SITE.name,
+    title: home.title.absolute,
+    description: home.description,
+    images: [{ url: abs(SITE.og), width: 1200, height: 630, alt: `${SITE.name} — وكالة تسويق متكاملة` }],
   },
-  twitter: { card: 'summary_large_image' },
-  icons: {
-    icon: [{ url: siteIcon, type: 'image/webp' }],
-    apple: siteIcon,
+  twitter: { card: 'summary_large_image', site: SITE.twitter, creator: SITE.twitter },
+  /* الأيقونات تُضاف تلقائيا من app/icon.png و app/apple-icon.png و app/favicon.ico */
+  manifest: '/manifest.webmanifest',
+  /* أضف الأكواد في متغيرات البيئة بعد ربط الموقع في Search Console / Bing Webmaster (اختياري) */
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
+  },
+  /* إشارات محلية (حائل) لمحركات البحث */
+  other: {
+    'geo.region': 'SA-06',
+    'geo.placename': 'حائل',
+    'geo.position': `${SITE.geo.lat};${SITE.geo.lng}`,
+    ICBM: `${SITE.geo.lat}, ${SITE.geo.lng}`,
   },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1 };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#18ada9', colorScheme: 'light' };
 
 export default function RootLayout({ children }) {
   return (
@@ -38,6 +60,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/alexandria.css" />
       </head>
       <body className="is-loading" suppressHydrationWarning>
+        <JsonLd data={siteSchema()} />
         <Shell>{children}</Shell>
       </body>
     </html>

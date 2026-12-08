@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Masar Aja//QR//AR
+N;CHARSET=utf-8:مسار أجا التسويق;;;;
+FN;CHARSET=utf-8:مسار أجا التسويق
+ORG;CHARSET=utf-8:مسار أجا التسويق
+X-ABShowAs:COMPANY
+TITLE;CHARSET=utf-8:وكالة تسويق متكاملة
+TEL;TYPE=CELL,VOICE,pref:+966555678737
+EMAIL;TYPE=INTERNET,WORK:info@masaraja.com
+URL:https://masaraja.com
+ADR;TYPE=WORK;CHARSET=utf-8:;;الوسيطاء;حائل;;;المملكة العربية السعودية
+GEO:27.5001866;41.6736825
+NOTE;CHARSET=utf-8:نرسم المسار، ونصنع الأثر.
+END:VCARD

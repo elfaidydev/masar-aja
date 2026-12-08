@@ -1,7 +1,14 @@
-import RouteView, { titleOf } from '../../components/RouteView';
+import RouteView from '../../components/RouteView';
+import JsonLd from '../../components/JsonLd';
+import { pageMetadata, pageSchema } from '../../lib/seo.js';
 
-export const metadata = { title: titleOf('/services') };
+export const metadata = pageMetadata('/services');
 
 export default function Page() {
-  return <RouteView path="/services" />;
+  return (
+    <>
+      <JsonLd data={pageSchema('/services')} />
+      <RouteView path="/services" />
+    </>
+  );
 }

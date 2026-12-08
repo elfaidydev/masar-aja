@@ -24,8 +24,21 @@ const nextConfig = {
     '10.*.*.*',
   ],
   /* ملفات public لا تُكاش افتراضيا (max-age=0)، فتُعاد من الشبكة في كل زيارة. أسماؤها ثابتة، فنكاشها 30 يوما. */
+  /* /QR (بحروف كبيرة) يفتح نفس صفحة /qr */
+  async rewrites() {
+    return [{ source: '/QR', destination: '/qr' }];
+  },
   async headers() {
     return [
+      /* بطاقة الاتصال: نوع MIME صحيح ليفتح iOS/Android شاشة «حفظ جهة اتصال» مباشرة، وبلا كاش ليصل أي تعديل */
+      {
+        source: '/masar-aja.vcf',
+        headers: [
+          { key: 'Content-Type', value: 'text/vcard; charset=utf-8' },
+          { key: 'Content-Disposition', value: 'inline; filename="Masar-Aja.vcf"' },
+          { key: 'Cache-Control', value: 'no-cache' },
+        ],
+      },
       {
         source: '/assets/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }],

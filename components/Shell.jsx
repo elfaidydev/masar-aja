@@ -71,7 +71,7 @@ export default function Shell({ children }) {
             <li><a href="/contact" data-link data-cursor="hover"><i>04</i><span>ابدأ مشروعك</span></a></li>
           </ul>
           <div className="menu__foot">
-            <a href="mailto:hello@masaraja.com" data-cursor="hover">hello@masaraja.com</a>
+            <a href="mailto:info@masaraja.com" data-cursor="hover">info@masaraja.com</a>
             <nav className="footer__soc menu__soc" aria-label="شبكات التواصل" dangerouslySetInnerHTML={{ __html: socialLinks }} />
           </div>
         </div>
