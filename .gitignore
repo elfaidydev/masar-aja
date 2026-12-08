@@ -3,3 +3,9 @@ node_modules
 .DS_Store
 *.log
 .env*.local
+
+# أسرار التشغيل (لا ترفع أبدا) — ما عدا ملف المثال
+.env
+.env.*
+!.env.example
+Claude outputs/

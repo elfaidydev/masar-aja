@@ -5,9 +5,21 @@ import Shell from '../components/Shell';
 
 const siteIcon = '/assets/logo/Masar-Aja-Logo-For-Light-Background.webp';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://masaraja.com';
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'مسار أجا — وكالة تسويق متكاملة',
   description: 'مسار أجا وكالة تسويق متكاملة ترسم لعلامتك مسارا واضحا نحو النمو.',
+  openGraph: {
+    type: 'website',
+    locale: 'ar_SA',
+    siteName: 'مسار أجا',
+    title: 'مسار أجا — وكالة تسويق متكاملة',
+    description: 'مسار أجا وكالة تسويق متكاملة ترسم لعلامتك مسارا واضحا نحو النمو.',
+    images: [{ url: '/assets/works/reel-01/cover.webp' }],
+  },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: [{ url: siteIcon, type: 'image/webp' }],
     apple: siteIcon,
