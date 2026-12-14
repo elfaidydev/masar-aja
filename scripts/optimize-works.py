@@ -39,7 +39,8 @@ def do_pdf(src, dst):
 def do_video(src, dst):
     probe = out('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'csv=p=0:s=x', src).split()
     w, h = [int(x) for x in probe[0].split('x')[:2]]; dur = float(probe[-1].split('x')[-1]) if 'x' in probe[-1] else float(probe[-1])
-    run('ffmpeg', '-y', '-i', src, '-vf', "scale='min(1080,iw)':-2,fps=30", '-c:v', 'libx264', '-crf', '26', '-maxrate', '1100k', '-bufsize', '2200k', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '48k', '-ac', '2', '-movflags', '+faststart', os.path.join(dst, 'video.mp4'))
+    land = w > h   # الأفقي أخف: عرض 960 وسقف 800k (فيديو طويل بحجم خفيف)
+    run('ffmpeg', '-y', '-i', src, '-vf', f"scale='min({960 if land else 1080},iw)':-2,fps=30", '-c:v', 'libx264', '-crf', '27', '-maxrate', '800k' if land else '1100k', '-bufsize', '1600k' if land else '2200k', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '48k', '-ac', '2', '-movflags', '+faststart', os.path.join(dst, 'video.mp4'))
     pw = 480 if h >= w else 640
     run('ffmpeg', '-y', '-ss', '1', '-t', '9', '-i', src, '-an', '-vf', f'scale={pw}:-2,fps=24', '-c:v', 'libx264', '-crf', '30', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(dst, 'preview.mp4'))
     tmp = os.path.join(tempfile.mkdtemp(), 'p.png'); run('ffmpeg', '-y', '-ss', '2', '-i', src, '-frames:v', '1', tmp)
